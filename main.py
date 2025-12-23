@@ -1,10 +1,16 @@
 class Car:
     def __init__(self, model):
+        self.is_moving = True
         self.model = model
         self.__mileage = 0 
 
     def drive(self):
         print(f"{self.model} is driving!")
+        self.is_moving = True
+        
+    def apply_barke(self):
+        print("Slowing down...")
+        self.is_moving = False
 
     def read_mileage(self):
         print(f"This car has {self.__mileage} miles on it.")
@@ -18,7 +24,6 @@ class Car:
 
     def make_sound(self):
         print("Beep Beep!")
-
 
 class ElectricCar(Car):
     def __init__(self, model, battery_size):
